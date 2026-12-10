@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brace, pasta and wood fire</title>
+  <meta name="description" content="Fresh pasta made every morning and an oak and olive wood oven that never goes out. A concept site for an invented restaurant.">
+  <meta property="og:title" content="Brace, pasta and wood fire">
+  <meta property="og:description" content="Every plate has a story. Scroll, and we'll take one apart.">
+  <meta property="og:image" content="https://suhailchalil.github.io/brace-restaurant-demo/assets/og.jpg">
+  <meta property="og:url" content="https://suhailchalil.github.io/brace-restaurant-demo/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tone="carbon">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Brace, back to the top">Brace</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#story">Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn" href="#book">Book a table</a>
+</header>
+
+<main id="main">
+
+  <!-- 1. The plate, then the plate taken apart (scroll-scrubbed) -->
+  <section class="hero" id="top" data-pin aria-label="Spaghetti al pomodoro, taken apart">
+    <div class="pin">
+      <div class="stage">
+        <video class="turn" src="assets/plate-turn.mp4" poster="assets/plate-whole.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+        <video class="burst" data-src="assets/plate-burst.mp4" poster="assets/plate-whole.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+        <img class="burst-still" src="assets/plate-apart.webp" alt="" aria-hidden="true">
+        <svg class="callout-lines" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <ul class="callouts" aria-label="What goes into the spaghetti">
+          <li data-at="80.5,34" data-label="79.5,18" data-align="start"><b>San Marzano tomatoes</b><span>Cooked down for four hours</span></li>
+          <li data-at="70.5,14" data-label="74,7" data-align="start"><b>Basil</b><span>Torn in at the very end</span></li>
+          <li data-at="62,27.5" data-label="58,16" data-align="end"><b>Parmigiano Reggiano</b><span>Aged twenty-four months</span></li>
+          <li data-at="8,35" data-label="2.5,44" data-align="start"><b>Garlic</b><span>Warmed in oil, never browned</span></li>
+          <li data-at="13.5,59" data-label="2.5,68" data-align="start"><b>Olive oil</b><span>From one grove in Puglia</span></li>
+          <li data-at="50,62" data-label="50,88" data-align="middle"><b>Spaghetti</b><span>Made here every morning</span></li>
+        </ul>
+      </div>
+      <div class="hero-copy">
+        <h1>Every plate has a story.</h1>
+      </div>
+      <p class="hero-sub">Spaghetti al pomodoro. Six ingredients and four hours on a low flame. Scroll, and we'll take it apart.</p>
+      <p class="hero-end">Six ingredients. Nothing else goes in.</p>
+    </div>
+  </section>
+
+  <!-- 2. Where it starts: the ingredients turn past the marker one by one -->
+  <section class="ring" id="story" data-pin aria-labelledby="ring-title">
+    <div class="pin">
+      <div class="ring-text">
+        <h2 id="ring-title">Where it starts</h2>
+        <p class="ring-count" aria-live="polite"><span data-ring-index>1</span> of 6</p>
+        <ol class="ring-steps">
+          <li class="is-on"><h3>Tomatoes</h3><p>San Marzanos, grown in volcanic soil south of Naples and picked ripe. They cook down slowly until the sauce coats a spoon.</p></li>
+          <li><h3>Garlic</h3><p>Sliced thin and warmed in oil. It should perfume the sauce and never brown.</p></li>
+          <li><h3>Basil</h3><p>Torn, never cut, and added at the very end so it stays green and sweet.</p></li>
+          <li><h3>Parmigiano Reggiano</h3><p>Aged twenty-four months, grated over each plate at the pass and not a minute before.</p></li>
+          <li><h3>Olive oil</h3><p>Cold-pressed from a single grove in Puglia. A last thread goes over every plate.</p></li>
+          <li><h3>Flour and eggs</h3><p>Tipo 00 flour and deep orange yolks. That is the whole pasta. The rest is practice.</p></li>
+        </ol>
+      </div>
+      <div class="ring-disc-wrap">
+        <div class="ring-disc">
+          <img src="assets/ring.webp" width="1400" height="1400" alt="A plate of spaghetti in the middle of its raw ingredients: tomatoes on the vine, garlic, basil, a wedge of parmesan, a jug of olive oil, and flour with an egg yolk">
+        </div>
+        <span class="ring-marker" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The hands: the picture opens up as you scroll -->
+  <section class="hands" data-pin aria-labelledby="hands-title">
+    <div class="pin">
+      <figure class="hands-pic">
+        <img src="assets/hands.webp" width="1920" height="1084" alt="Hands cutting fresh tagliatelle on a floured marble counter, next to tomatoes, basil and olive oil">
+      </figure>
+      <div class="hands-text">
+        <h2 id="hands-title">Made at seven.</h2>
+        <p>Every morning before the doors open, the day's pasta is rolled and cut by hand on marble. When it runs out, it runs out.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The fire -->
+  <section class="fire" data-tone-section="ember" aria-labelledby="fire-title">
+    <video class="fire-film" src="assets/fire.mp4" poster="assets/fire.webp" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="fire-text">
+      <h2 id="fire-title">The oven never goes out.</h2>
+      <p>Oak and olive wood burn from noon until close. The bread, the peppers and the tomatoes for the burrata all pass through the fire before they reach you.</p>
+    </div>
+  </section>
+
+  <!-- 5. The menu, with the plate on a 3D stage -->
+  <section class="menu" id="menu" aria-labelledby="menu-title">
+    <div class="menu-list">
+      <h2 id="menu-title">Tonight's menu</h2>
+      <p class="menu-note">Choose a dish with a picture to see it on the plate.</p>
+
+      <h3 class="course">To start</h3>
+      <ul class="dishes">
+        <li><button class="dish" type="button" data-dish="burrata"><span class="d-name">Burrata, wood-roasted tomatoes, basil oil</span><span class="d-dots"></span><span class="d-price">£14</span></button></li>
+        <li><div class="dish"><span class="d-name">Focaccia from the oven, rosemary, sea salt</span><span class="d-dots"></span><span class="d-price">£6</span></div></li>
+        <li><div class="dish"><span class="d-name">Fried courgette flowers, ricotta, lemon</span><span class="d-dots"></span><span class="d-price">£11</span></div></li>
+      </ul>
+
+      <h3 class="course">Pasta</h3>
+      <ul class="dishes">
+        <li><button class="dish is-on" type="button" data-dish="spaghetti" aria-pressed="true"><span class="d-name">Spaghetti al pomodoro</span><span class="d-dots"></span><span class="d-price">£16</span></button></li>
+        <li><button class="dish" type="button" data-dish="tagliatelle"><span class="d-name">Tagliatelle, slow-cooked beef ragù</span><span class="d-dots"></span><span class="d-price">£21</span></button></li>
+        <li><div class="dish"><span class="d-name">Pappardelle, wild mushrooms, thyme</span><span class="d-dots"></span><span class="d-price">£19</span></div></li>
+        <li><div class="dish"><span class="d-name">Cacio e pepe</span><span class="d-dots"></span><span class="d-price">£15</span></div></li>
+      </ul>
+
+      <h3 class="course">From the fire</h3>
+      <ul class="dishes">
+        <li><div class="dish"><span class="d-name">Half chicken, salsa verde, charred lemon</span><span class="d-dots"></span><span class="d-price">£24</span></div></li>
+        <li><div class="dish"><span class="d-name">Whole sea bream, fennel, capers</span><span class="d-dots"></span><span class="d-price">£28</span></div></li>
+      </ul>
+
+      <h3 class="course">Dolci</h3>
+      <ul class="dishes">
+        <li><button class="dish" type="button" data-dish="tiramisu"><span class="d-name">Tiramisu</span><span class="d-dots"></span><span class="d-price">£9</span></button></li>
+        <li><div class="dish"><span class="d-name">Olive oil cake, mascarpone</span><span class="d-dots"></span><span class="d-price">£8</span></div></li>
+      </ul>
+    </div>
+
+    <div class="plate-stage" aria-live="polite">
+      <div class="plate-tilt">
+        <img class="plate-img" src="assets/dish-spaghetti.webp" width="1400" height="791" alt="Spaghetti al pomodoro with basil and parmesan">
+      </div>
+      <span class="plate-shadow" aria-hidden="true"></span>
+      <p class="plate-caption"><b>Spaghetti al pomodoro</b><span>The plate this page took apart.</span></p>
+      <p class="plate-hint">Move over the plate to turn it.</p>
+    </div>
+  </section>
+
+  <!-- 6. The rooms on a turning ring -->
+  <section class="rooms" id="rooms" data-pin data-tone-section="candle" aria-labelledby="rooms-title">
+    <div class="pin">
+      <h2 id="rooms-title">Pick your seat</h2>
+      <div class="carousel" aria-hidden="true">
+        <div class="carousel-ring">
+          <figure class="panel"><img src="assets/room-day.webp" alt=""></figure>
+          <figure class="panel"><img src="assets/room-night.webp" alt=""></figure>
+          <figure class="panel"><img src="assets/room-counter.webp" alt=""></figure>
+          <figure class="panel"><img src="assets/room-courtyard.webp" alt=""></figure>
+          <figure class="panel"><img src="assets/room-cellar.webp" alt=""></figure>
+          <figure class="panel"><img src="assets/your-table.webp" alt=""></figure>
+        </div>
+      </div>
+      <ol class="room-list">
+        <li class="is-on"><h3>The dining room at lunch</h3><p>Forty seats and long windows. Friday to Sunday from noon.</p></li>
+        <li><h3>The dining room at night</h3><p>Candles, linen, and the oven glowing at the back.</p></li>
+        <li><h3>The counter</h3><p>Eight stools facing the fire. Kept for walk-ins.</p></li>
+        <li><h3>The courtyard</h3><p>Open May to September, under the olive tree.</p></li>
+        <li><h3>The cellar room</h3><p>One long table for up to twelve, for birthdays and long dinners.</p></li>
+        <li><h3>Your table</h3><p>Wherever you sit, the pasta was made this morning.</p></li>
+      </ol>
+      <div class="room-steps">
+        <button class="room-btn" type="button" data-room-step="-1">Previous room</button>
+        <button class="room-btn" type="button" data-room-step="1">Next room</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Walk up to the door (scroll-scrubbed) -->
+  <section class="visit" id="visit" data-pin aria-labelledby="visit-title">
+    <div class="pin">
+      <video class="visit-film" data-src="assets/outside.mp4" poster="assets/outside.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <img class="visit-still" src="assets/outside-door.webp" alt="" aria-hidden="true">
+      <div class="visit-text">
+        <h2 id="visit-title">Find us at the end of Fennel Yard.</h2>
+        <address>21 Fennel Yard<br>London</address>
+        <dl class="hours">
+          <div><dt>Tuesday to Thursday</dt><dd>6 pm to 11 pm</dd></div>
+          <div><dt>Friday to Sunday</dt><dd>Noon to 11 pm</dd></div>
+          <div><dt>Monday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Booking -->
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="book-card">
+      <form class="book-form" novalidate>
+        <h2 id="book-title">Book a table</h2>
+
+        <fieldset class="field">
+          <legend>Day</legend>
+          <div class="chips" data-days></div>
+          <p class="err" data-err="day" hidden>Choose a day.</p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Time</legend>
+          <div class="chips" data-times><p class="soft">Choose a day first.</p></div>
+          <p class="err" data-err="time" hidden>Choose a time.</p>
+        </fieldset>
+
+        <div class="field">
+          <span class="label" id="guests-label">Guests</span>
+          <div class="stepper" role="group" aria-labelledby="guests-label">
+            <button type="button" data-guests="-1" aria-label="One guest fewer">−</button>
+            <output data-guests-out aria-live="polite">2</output>
+            <button type="button" data-guests="1" aria-label="One guest more">+</button>
+          </div>
+          <p class="soft" data-big-party hidden>For nine or more, ask us about the cellar room.</p>
+        </div>
+
+        <div class="field two">
+          <label>Name<input name="name" autocomplete="name" required></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        </div>
+        <p class="err" data-err="name" hidden>Add a name for the booking.</p>
+        <p class="err" data-err="phone" hidden>Add a phone number so we can reach you.</p>
+
+        <label class="field">Anything we should know? <span class="soft">Optional</span>
+          <textarea name="note" rows="2"></textarea>
+        </label>
+
+        <button class="btn btn-big" type="submit">Hold this table</button>
+        <p class="soft demo-note">This is a demo site. Nothing you type here is sent anywhere.</p>
+      </form>
+
+      <div class="book-done" hidden tabindex="-1">
+        <h2>Table held</h2>
+        <p data-done-text></p>
+        <p class="soft">This is a demo site, so no table was booked and nothing was sent.</p>
+        <button class="btn" type="button" data-book-again>Change the booking</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" aria-hidden="true">Brace</p>
+  <div class="foot-cols">
+    <p>21 Fennel Yard, London<br><a href="tel:+442079460123">020 7946 0123</a></p>
+    <p>Tuesday to Thursday, 6 pm to 11 pm<br>Friday to Sunday, noon to 11 pm<br>Closed on Mondays</p>
+    <p class="soft">A concept site. Brace, its menu and its prices are invented. Pictures and films art-directed with AI.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
