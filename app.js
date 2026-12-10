@@ -451,7 +451,17 @@
       " at " + twelve(booking.time[0], booking.time[1]) + ", under the name " + name.value.trim() + ".";
     form.hidden = true;
     done.hidden = false;
-    done.focus();
+    // the short confirmation replaces the long form, so the page gets shorter:
+    // bring the card into view in the same moment, before the page can snap
+    // down to the footer
+    var card = done.parentNode.getBoundingClientRect();
+    var bar = document.querySelector(".bar").offsetHeight;
+    var y = window.scrollY + card.top - Math.max(bar + 16, (window.innerHeight - card.height) / 2);
+    var root = document.documentElement, was = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = was;
+    done.focus({ preventScroll: true });
   });
   done.querySelector("[data-book-again]").addEventListener("click", function () {
     done.hidden = true;
