@@ -56,7 +56,33 @@
     if (Math.abs(video.currentTime - t) > 0.015) video.currentTime = t;
   }
 
-  /* ---------- 1. hero: the plate comes apart ---------- */
+  /* ---------- 1. come in: the walk through the door ---------- */
+  var enter = document.querySelector(".enter");
+  var enterFilm = enter.querySelector(".enter-film");
+  var enterStill = enter.querySelector(".enter-still");
+  function updateEnter() {
+    var p = progress(enter);
+    enter.style.setProperty("--copy", (1 - smooth(0.01, 0.1, p)).toFixed(3));
+    // the walk itself runs at an even pace with the scroll
+    seekTo(enterFilm, clamp((p - 0.03) / 0.75, 0, 1) * (enterFilm.duration || 5));
+    enterStill.style.opacity = smooth(0.78, 0.81, p);
+    enter.style.setProperty("--end", (smooth(0.8, 0.86, p) * (1 - smooth(0.93, 0.97, p))).toFixed(3));
+    enter.style.setProperty("--dark", smooth(0.9, 1, p).toFixed(3));
+  }
+
+  /* ---------- 2. the name burns, then opens onto the flames ---------- */
+  var flame = document.querySelector(".flame");
+  var flameFilm = flame.querySelector(".flame-film");
+  function updateFlame() {
+    var p = progress(flame);
+    var g = smooth(0.1, 0.58, p);
+    flame.style.setProperty("--grow", (1 + g * g * 7).toFixed(4));
+    flame.style.setProperty("--mask", (1 - smooth(0.3, 0.56, p)).toFixed(3));
+    flame.style.setProperty("--flame-copy", smooth(0.56, 0.7, p).toFixed(3));
+    flame.style.setProperty("--dark", smooth(0.9, 1, p).toFixed(3));
+  }
+
+  /* ---------- 3. the plate comes apart ---------- */
   var hero = document.querySelector(".hero");
   var stage = hero.querySelector(".stage");
   var turn = hero.querySelector(".turn");
@@ -217,6 +243,8 @@
   var queued = false;
   function frame() {
     queued = false;
+    updateEnter();
+    updateFlame();
     updateHero();
     updateRing();
     updateHands();
@@ -227,12 +255,52 @@
     if (!queued) { queued = true; requestAnimationFrame(frame); }
   }
 
+  /* ---------- smooth wheel scrolling ----------
+     With a mouse or trackpad the wheel sets a target and the page eases
+     toward it, so the scrubbed films glide instead of jumping a notch at a
+     time. Keys, the scrollbar, touch and pinch zoom stay native. */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var target = 0, current = 0, gliding = false, lastT = 0, glideId = 0;
+  function glide(t) {
+    glideId = 0;
+    if (!gliding) return;
+    var dt = Math.min(64, t - lastT || 16);
+    lastT = t;
+    // ease toward the target; the same feel at any frame rate
+    current += (target - current) * (1 - Math.exp(-dt / 115));
+    if (Math.abs(target - current) < 0.4) { current = target; gliding = false; }
+    window.scrollTo({ top: current, behavior: "instant" });
+    frame();   // draw this step now, in the same frame
+    if (gliding) glideId = requestAnimationFrame(glide);
+  }
+  function onWheel(e) {
+    if (!finePointer.matches || e.ctrlKey) return;                        // pinch zoom stays native
+    if (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;    // so does sideways scrolling
+    if (e.target.closest && e.target.closest("input, select, textarea")) return;
+    e.preventDefault();
+    var unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? window.innerHeight : 1;
+    if (!gliding) { target = current = window.scrollY; lastT = performance.now(); gliding = true; }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    target = clamp(target + e.deltaY * unit, 0, max);
+    if (!glideId) glideId = requestAnimationFrame(glide);
+  }
+  function onScroll() {
+    if (gliding) {
+      if (Math.abs(window.scrollY - current) < 2) return;   // our own step, already drawn
+      gliding = false;                                      // a key or the scrollbar took over
+    }
+    queue();
+  }
+
   if (!reduced) {
+    loadScrub(enterFilm);
     loadScrub(burst);
     loadScrub(visitFilm);
+    enterFilm.addEventListener("loadedmetadata", queue);
     burst.addEventListener("loadedmetadata", queue);
     visitFilm.addEventListener("loadedmetadata", queue);
-    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("resize", function () { layoutCallouts(); queue(); });
     layoutCallouts();
     frame();
@@ -260,15 +328,17 @@
   }, { rootMargin: "-50% 0px -50% 0px" });
   Array.prototype.forEach.call(toneSections, function (s) { toneObserver.observe(s); });
 
-  /* ---------- the fire plays only while you can see it ---------- */
+  /* ---------- the fire films play only while you can see them ---------- */
   var fireFilm = document.querySelector(".fire-film");
   if (!reduced) {
-    new IntersectionObserver(function (entries) {
+    var playWhenSeen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) fireFilm.play().catch(function () {});
-        else fireFilm.pause();
+        if (e.isIntersecting) e.target.play().catch(function () {});
+        else e.target.pause();
       });
-    }, { threshold: 0.2 }).observe(fireFilm);
+    }, { threshold: 0.05 });
+    playWhenSeen.observe(fireFilm);
+    playWhenSeen.observe(flameFilm);
   }
 
   /* ---------- 5. the menu plate ---------- */

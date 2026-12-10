@@ -104,7 +104,74 @@ a { color: inherit; }
   overflow: hidden;
 }
 
-/* ---------- 1. hero ---------- */
+/* ---------- 1. come in: the walk through the door ---------- */
+.enter { height: 340vh; }
+.enter-film, .enter-still {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.enter-still { opacity: 0; }
+/* a shade along the bottom for the words, and a fade to black at the end */
+.enter .pin::before, .enter .pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.enter .pin::before { z-index: 1; background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.3) 32%, rgba(0, 0, 0, 0) 55%); }
+.enter .pin::after { z-index: 3; background: #000; opacity: var(--dark, 0); }
+.enter-copy {
+  position: absolute; left: var(--gutter); bottom: 9vh; z-index: 2;
+  width: min(44rem, calc(100% - 2 * var(--gutter)));
+  opacity: var(--copy, 1);
+  transform: translateY(calc((1 - var(--copy, 1)) * 28px));
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+.enter-copy h1 { font-size: clamp(3rem, 8.4vw, 9rem); line-height: 0.92; letter-spacing: -0.02em; }
+.enter-copy p {
+  margin-top: 22px; max-width: 30rem;
+  font: 400 var(--t-lead)/1.4 var(--serif);
+}
+.enter-end {
+  position: absolute; left: 0; right: 0; bottom: 11vh; z-index: 2;
+  padding: 0 var(--gutter); text-align: center;
+  font: 400 clamp(1.75rem, 3.4vw, 3.25rem)/1.1 var(--serif);
+  opacity: var(--end, 0);
+  transform: translateY(calc((1 - var(--end, 0)) * 16px));
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- 2. the name burns, then opens onto the flames ---------- */
+.flame { height: 300vh; }
+.flame-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* black with white letters, multiplied over the film: the fire shows only
+   through the letters. It grows and fades to open onto the whole picture. */
+.flame-mask {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: #000; color: #fff;
+  mix-blend-mode: multiply;
+  opacity: var(--mask, 1);
+}
+.flame-mask span {
+  font: 600 min(31vw, 50svh)/1 var(--serif);
+  letter-spacing: -0.035em;
+  transform: scale(var(--grow, 1));
+  padding-bottom: 0.08em;
+}
+.flame .pin::before, .flame .pin::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+/* shade under the words, there only while they are */
+.flame .pin::before {
+  z-index: 1; opacity: var(--flame-copy, 0);
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 30%, rgba(0, 0, 0, 0) 58%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 45%);
+}
+.flame .pin::after { z-index: 3; background: #000; opacity: var(--dark, 0); }
+.flame-copy {
+  position: absolute; right: var(--gutter); bottom: 9vh; z-index: 2;
+  width: min(34rem, calc(100% - 2 * var(--gutter)));
+  opacity: var(--flame-copy, 0);
+  transform: translateY(calc((1 - var(--flame-copy, 0)) * 24px));
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
+}
+.flame-copy p { margin-top: 18px; font: 400 var(--t-lead)/1.4 var(--serif); }
+
+/* ---------- 3. the plate comes apart ---------- */
 .hero { height: 420vh; }
 .hero .pin { display: grid; place-items: center; }
 .stage {
@@ -161,7 +228,7 @@ a { color: inherit; }
   opacity: var(--copy, 1);
   transform: translateY(calc((1 - var(--copy, 1)) * -24px));
 }
-.hero-copy h1 { white-space: nowrap; }
+.hero-copy h2 { font-size: var(--t-h1); line-height: 0.98; white-space: nowrap; }
 .hero-sub, .hero-end {
   position: absolute; left: 50%; bottom: 5vh;
   width: min(34rem, calc(100% - 2 * var(--gutter)));
@@ -182,12 +249,12 @@ a { color: inherit; }
   .hero-end { display: none; }
 }
 
-/* the one orchestrated page-load moment */
-.hero h1, .hero-sub, .stage { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) both; }
-.hero-sub { animation-delay: 0.35s; }
-.stage { animation-name: plate-in; animation-duration: 1.8s; }
+/* the one orchestrated page-load moment: the lane fades up, then the words */
+.enter-film { animation: lane-in 1.8s ease both; }
+.enter-copy h1, .enter-copy p { animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) 0.3s both; }
+.enter-copy p { animation-delay: 0.65s; }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
-@keyframes plate-in { from { opacity: 0; } }
+@keyframes lane-in { from { opacity: 0; } }
 
 /* ---------- 2. ingredient ring ---------- */
 .ring { height: 620vh; }
@@ -466,7 +533,16 @@ textarea { resize: vertical; }
   .bar { justify-content: space-between; }
   .bar .btn { min-height: 38px; padding: 0 16px; }
 
-  .hero-copy h1 { white-space: normal; font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .enter-copy { bottom: 7vh; }
+  .enter-copy h1 { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .enter-copy p { font-size: 1.125rem; margin-top: 14px; }
+  .enter-end { font-size: 1.625rem; bottom: 9vh; }
+  .flame-copy { left: var(--gutter); right: var(--gutter); width: auto; bottom: 7vh; }
+  .flame .pin::before { background: linear-gradient(0deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.55) 34%, rgba(0, 0, 0, 0) 60%); }
+  .flame-copy h2 { font-size: 2.25rem; }
+  .flame-copy p { font-size: 1.125rem; }
+
+  .hero-copy h2 { white-space: normal; font-size: clamp(2.5rem, 11vw, 3.5rem); }
   .stage { width: 150vw; }
   /* on phones the six ingredients sit in a grid under the plate, no lines */
   .callout-lines { display: none; }
@@ -524,7 +600,11 @@ textarea { resize: vertical; }
 /* ---------- reduced motion: a still page, nothing pinned ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero, .ring, .hands, .rooms, .visit { height: auto; }
+  .enter, .flame, .hero, .ring, .hands, .rooms, .visit { height: auto; }
+  .enter-still, .enter-end, .flame-mask { display: none; }
+  .enter { --copy: 1; }
+  .flame { --flame-copy: 1; }
+  .enter-film, .enter-copy h1, .enter-copy p { animation: none; }
   [data-pin] > .pin { position: relative; height: auto; min-height: 100svh; }
   .stage { position: relative; left: auto; top: auto; transform: none; width: 100%; margin-top: 30vh; }
   .stage .turn, .stage .burst { display: none; }
@@ -532,7 +612,6 @@ textarea { resize: vertical; }
   .callouts li, .callout-lines { --c: 1; }
   .hero-end { opacity: 1; position: relative; transform: none; left: auto; bottom: auto; margin: 4vh auto; }
   .hero-sub { display: none; }
-  .hero h1, .hero-sub, .stage { animation: none; }
   .ring-steps { gap: 28px; }
   .ring-steps li { grid-area: auto; opacity: 1; transform: none; }
   .ring-count { display: none; }

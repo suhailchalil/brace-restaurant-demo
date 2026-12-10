@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-tone="carbon">
 
@@ -34,8 +34,33 @@
 
 <main id="main">
 
-  <!-- 1. The plate, then the plate taken apart (scroll-scrubbed) -->
-  <section class="hero" id="top" data-pin aria-label="Spaghetti al pomodoro, taken apart">
+  <!-- 1. Come in: from the lane, through the door, into the dining room (scroll-scrubbed) -->
+  <section class="enter" id="top" data-pin aria-labelledby="enter-title">
+    <div class="pin">
+      <video class="enter-film" data-src="assets/walk-in.mp4" poster="assets/walk-in.webp" muted playsinline preload="auto" aria-hidden="true"></video>
+      <img class="enter-still" src="assets/walk-in-room.webp" alt="" aria-hidden="true">
+      <div class="enter-copy">
+        <h1 id="enter-title">Supper by the fire.</h1>
+        <p>Fresh pasta and an oak and olive wood oven, at the end of Fennel Yard. Scroll, and come in.</p>
+      </div>
+      <p class="enter-end">Pull up a chair. The kitchen is this way.</p>
+    </div>
+  </section>
+
+  <!-- 2. The name burns, then opens onto the pan over the flames -->
+  <section class="flame" data-pin aria-labelledby="flame-title">
+    <div class="pin">
+      <video class="flame-film" src="assets/pan-fire.mp4" poster="assets/pan-fire.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="flame-mask" aria-hidden="true"><span>Brace</span></div>
+      <div class="flame-copy">
+        <h2 id="flame-title">Brace is Italian for embers.</h2>
+        <p>Every sauce finishes in a pan held over oak and olive wood, a minute before it reaches your table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The plate, then the plate taken apart (scroll-scrubbed) -->
+  <section class="hero" id="plate" data-pin aria-label="Spaghetti al pomodoro, taken apart">
     <div class="pin">
       <div class="stage">
         <video class="turn" src="assets/plate-turn.mp4" poster="assets/plate-whole.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
@@ -52,7 +77,7 @@
         </ul>
       </div>
       <div class="hero-copy">
-        <h1>Every plate has a story.</h1>
+        <h2>Every plate has a story.</h2>
       </div>
       <p class="hero-sub">Spaghetti al pomodoro. Six ingredients and four hours on a low flame. Scroll, and we'll take it apart.</p>
       <p class="hero-end">Six ingredients. Nothing else goes in.</p>
@@ -258,6 +283,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
